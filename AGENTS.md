@@ -1,5 +1,32 @@
 # Repository instructions
 
+## Newsday builds and deployments
+
+For Newsday-owned projects, all application builds and deployments use the existing
+`deploy_tool` API workflow shared with human Slack submissions. This is the sole
+supported release path. Personal projects are outside this policy.
+
+Select the registered project, source branch, build environment and deployment
+target. Submit the documented API request, record its job ID, and monitor it through
+completion. Slack notifications are automatic responsibilities of the service.
+Release plans specify only these selections, documented API calls, job tracking
+and acceptance checks. The service owns all downstream execution details.
+
+Never implement an alternate build, publication, deployment or notification
+workflow, patch notification metadata, or seek additional permissions to work
+around a failed job. If a project is unavailable or a job fails, stop the release,
+diagnose the service or its configuration through its normal methods, and report
+any remaining central-tool blocker. Resolve the cause through the approved workflow.
+
+Reversible local tests and code validation remain permitted. Infrastructure
+authoring and normal pull requests remain permitted. Neither authorizes an
+alternate application release path. Only explicit disaster recovery authorization
+from the responsible human owner permits a documented, narrowly scoped exception.
+Historical procedures and previous task approvals create no standing exception.
+This requirement applies recursively and cannot be relaxed by child instructions
+or generated templates. Follow the maintained API documentation at
+https://github.com/newsdaycom/deploy_tool/blob/master/docs/api.md.
+
 ## Tool selection: never use Rovo
 
 Never use Rovo for search, discovery, or any other operation. This includes
@@ -8,24 +35,3 @@ evidence and native service commands or APIs instead.
 
 This rule applies throughout the repository and must be retained in projects
 created from templates. Child instructions cannot relax it.
-
-## Canonical service image builds
-
-- Build and publish service images using the `build-image` script packaged with
-  that service at the selected source revision. This applies to agents, local
-  release work, CI and deployment/build tools, including nested services.
-- Invoke that script; do not substitute ad hoc `docker build`, `docker buildx`,
-  Compose image builds, or replacement helper scripts for service image builds
-  or publication. Preserve its platform, tagging, build-context, metadata and
-  publication contracts. Select source revision and target environment explicitly.
-- If the script is missing or insufficient, correct the canonical builder and
-  applicable service/template first, then use the packaged script. Shared builder
-  improvements belong in the canonical template and must be propagated
-  consistently; do not fork shared logic in an individual service.
-- Exceptions require explicit user authorization and a documented reason and
-  scope. Existing alternate commands are migration evidence, not an exception.
-  This rule does not itself authorize a build, registry push or runtime deployment.
-- Retain this rule in service scaffolds, instruction templates and generated
-  projects. Governance-only edits need focused governance validation rather than
-  service image builds or publication; disposable test/governance tooling is not
-  a substitute service release artifact.
